@@ -1,0 +1,17 @@
+.footer {
+  background: linear-gradient(90deg, #1e293b 0%, #334155 50%, #475569 100%);
+  color: #f8fafc;
+  text-align: center;
+  padding: 1.15rem;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  border-top: 1px solid #475569;
+  backdrop-filter: blur(4px);
+}
+
+.footer p {
+  margin: 0;
+  font-weight: 600; 
+  letter-spacing: 0.08em;
+}

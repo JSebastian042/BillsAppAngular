@@ -1,0 +1,140 @@
+<section class="expenses-page">
+  <div class="expenses-header">
+    <div>
+      <p class="eyebrow">Gestion</p>
+      <h1>Lista de gastos</h1>
+    </div>
+
+    <button type="button" class="primary-button" (click)="openCreateModal()">Nuevo elemento</button>
+  </div>
+
+  @if (error()) {
+    <div class="feedback-banner error-banner" role="alert">
+      <span>{{ error() }}</span>
+      <button type="button" class="inline-button" (click)="dismissError()">Cerrar</button>
+    </div>
+  }
+
+  <div class="table-card">
+    <table class="expenses-table">
+      <thead>
+        <tr>
+          <th>Descripción</th>
+          <th>Monto</th>
+          <th>Fecha</th>
+          <th>Categoria</th>
+          <th class="actions-column">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (loading()) {
+          <tr>
+            <td colspan="5" class="table-feedback">Cargando gastos desde la API...</td>
+          </tr>
+        } @else if (expenses().length === 0) {
+          <tr>
+            <td colspan="5" class="table-feedback">No hay gastos registrados.</td>
+          </tr>
+        } @else {
+          @for (item of expenses(); track item.id) {
+            <tr>
+              <td>{{ item.description }}</td>
+             <td class="monto-col">$ {{ item.amount | number:'1.0-0':'es-CO' }}</td>
+              <td>{{ formatDate(item.date) }}</td>
+              <td>{{ getCategoryLabel(item.category) }}</td>
+              <td class="actions-cell">
+                <button
+                  type="button"
+                  class="table-action edit-action"
+                  (click)="openEditModal(item)"
+                  [disabled]="saving()"
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  class="table-action delete-action"
+                  (click)="deleteExpense(item.id)"
+                  [disabled]="saving()"
+                >
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+@if (isModalOpen) {
+  <div class="modal-backdrop" (click)="closeModal()">
+    <section
+      class="modal-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">
+            {{ isEditing ? 'Editar registro' : 'Nuevo registro' }}
+          </p>
+          <h2 id="modal-title">
+            {{ isEditing ? 'Editar gasto' : 'Agregar gasto' }}
+          </h2>
+        </div>
+        <button type="button" class="icon-button" (click)="closeModal()">x</button>
+      </div>
+
+      <form class="modal-form" (ngSubmit)="saveExpense()">
+        <label>
+          <span>Descripcion</span>
+          <textarea
+            name="description"
+            [(ngModel)]="draftExpense.description"
+            rows="3"
+            placeholder="Describe el gasto"
+          ></textarea>
+        </label>
+
+        <label>
+          <span>Fecha</span>
+          <input type="date" name="date" [(ngModel)]="draftExpense.date" />
+        </label>
+
+        <label>
+          <span>Monto</span>
+          <input
+            type="number"
+            name="amount"
+            [(ngModel)]="draftExpense.amount"
+            min="0.01"
+            step="0.01"
+            placeholder="Ej. 45000"
+          />
+        </label>
+
+        <label>
+          <span>Categoria</span>
+          <select name="category" [(ngModel)]="draftExpense.category">
+            @for (option of categoryOptions; track option.value) {
+              <option [ngValue]="option.value">{{ option.label }}</option>
+            }
+          </select>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-button" (click)="closeModal()" [disabled]="saving()">
+            Cancelar
+          </button>
+          <button type="submit" class="primary-button" [disabled]="saving() || !isDraftValid">
+            {{ isEditing ? 'Guardar cambios' : 'Guardar' }}
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+}

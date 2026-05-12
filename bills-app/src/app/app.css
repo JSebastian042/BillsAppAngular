@@ -1,0 +1,12 @@
+.main-layout {
+  display: flex;
+  min-height: calc(100vh - 132px);
+}
+
+.content-area {
+  flex-grow: 1;
+  padding: 24px;
+  background-color: #ffffff;
+  border-left: 1px solid #ece7fb;
+  overflow: auto;
+}

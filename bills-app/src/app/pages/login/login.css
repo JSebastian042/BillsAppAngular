@@ -1,0 +1,81 @@
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #f1f5f9; /* Gris suave de fondo */
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px; /* Para que no se estire demasiado */
+  padding: 32px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Espacio entre el texto y el input */
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* Reutilizamos el estilo de tus otros inputs */
+input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background-color: #f8fafc;
+  font-size: 16px;
+  box-sizing: border-box; /* Crucial para que no se salga del contenedor */
+}
+
+input:focus {
+  outline: 2px solid rgba(148, 163, 184, 0.3);
+  border-color: #64748b;
+}
+
+.full-width {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.primary-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 12px;
+  /* Degradado profesional basado en tus grises oscuros */
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  /* Sombra suave para darle profundidad */
+  box-shadow: 0 10px 15px -3px rgba(30, 41, 59, 0.3);
+}
+
+.primary-button:hover {
+  /* Al pasar el mouse, se aclara un poquito y sube */
+  background: linear-gradient(135deg, #334155 0%, #475569 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px -3px rgba(30, 41, 59, 0.4);
+}
+
+.primary-button:active {
+  /* Efecto de "presionado" */
+  transform: translateY(0);
+}

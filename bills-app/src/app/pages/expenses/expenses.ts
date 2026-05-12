@@ -26,7 +26,7 @@ import {
 @Component({
   selector: 'app-expenses-page',
   standalone: true,
-  imports: [FormsModule, DecimalPipe, CurrencyPipe],
+  imports: [FormsModule, DecimalPipe],
   templateUrl: './expenses.html',
   styleUrl: './expenses.css',
 })

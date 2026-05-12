@@ -1,17 +1,16 @@
 import { Component, signal } from '@angular/core';
+import { HeaderComponent } from './layout/header/header'; 
+import { SidebarComponent } from './layout/sidebar/sidebar';
+import { FooterComponent } from './layout/footer/footer';
 import { RouterOutlet } from '@angular/router';
-
-import { Header } from './layout/header/header';
-import { Sidebar } from './layout/sidebar/sidebar';
-import { Footer } from './layout/footer/footer';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, Header, Sidebar, Footer],
+  imports: [RouterOutlet, HeaderComponent, SidebarComponent, FooterComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {
+export class AppComponent {
   protected readonly title = signal('bills-app');
 }
